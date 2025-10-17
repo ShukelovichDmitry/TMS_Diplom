@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -29,8 +30,6 @@ import com.example.tms_diplom.R
 
 const val DEFAULT_LOCAL_DATE = 0L
 const val CALENDAR_WEIGHT = .95F
-const val SELECTED_DATE_FORMAT = "dd/MM/y"
-const val DATE_PADDING = 12
 
 @Composable
 fun DateRangePickerDialog(
@@ -46,7 +45,12 @@ fun DateRangePickerDialog(
         initialSelectedEndDateMillis = endDate,
     )
 
-    val dateFormatter = remember { DatePickerDefaults.dateFormatter(selectedDateSkeleton = SELECTED_DATE_FORMAT) }
+    val dateFormat = stringResource(R.string.date_format)
+    val datePadding = dimensionResource(R.dimen.date_padding_12)
+
+    val dateFormatter = remember { DatePickerDefaults.dateFormatter(
+        selectedDateSkeleton = dateFormat
+    ) }
 
     Dialog(onDismissRequest = onCloseDialog) {
         Column(modifier = Modifier.background(Color.White)) {
@@ -62,7 +66,10 @@ fun DateRangePickerDialog(
                         selectedEndDateMillis = dateRangePickerState.selectedEndDateMillis,
                         displayMode = dateRangePickerState.displayMode,
                         dateFormatter = dateFormatter,
-                        modifier = Modifier.padding(start = DATE_PADDING.dp, bottom = DATE_PADDING.dp),
+                        modifier = Modifier.padding(
+                            start = datePadding,
+                            bottom = datePadding
+                        ),
                     )
                 }
             )

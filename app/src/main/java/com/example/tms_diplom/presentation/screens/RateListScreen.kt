@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -25,7 +26,6 @@ const val NAME_WEIGHT = .45f
 const val COUNT_WEIGHT = .2f
 const val CODE_WEIGHT = .15f
 const val RATE_WEIGHT = .15f
-const val DIVIDER_THICKNESS = 2
 
 @Composable
 fun RateListScreen(
@@ -33,6 +33,9 @@ fun RateListScreen(
     viewModel: RateListViewModel = hiltViewModel()
 ) {
     val rateList by viewModel.rateList.collectAsState()
+
+    val dividerThickness = dimensionResource(R.dimen.divider_thickness_2)
+
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically,
@@ -42,7 +45,7 @@ fun RateListScreen(
                 Text(stringResource(R.string.currency_code), modifier = Modifier.weight(CODE_WEIGHT))
                 Text(stringResource(R.string.currency_current_official_rate), modifier = Modifier.weight(RATE_WEIGHT))
             }
-            HorizontalDivider(thickness = DIVIDER_THICKNESS.dp, color = Color.Black)
+            HorizontalDivider(thickness = dividerThickness, color = Color.Black)
         }
         items(rateList) { rate ->
             Row(
@@ -54,7 +57,7 @@ fun RateListScreen(
                 Text(rate.curAbbreviation, modifier = Modifier.weight(CODE_WEIGHT))
                 Text(rate.currentRate.toString(), modifier = Modifier.weight(RATE_WEIGHT))
             }
-            HorizontalDivider(thickness = DIVIDER_THICKNESS.dp, color = Color.Black)
+            HorizontalDivider(thickness = dividerThickness, color = Color.Black)
         }
     }
 }

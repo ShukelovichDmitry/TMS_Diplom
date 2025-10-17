@@ -10,4 +10,8 @@
     <string name="invalid_period_selected">You can not select a period bigger then 1 year</string>
     <string name="currency_rates">Currency Rates</string>
     <string name="currency_converter">Currency Converter</string>
+    <string name="rate_format" translatable="false">%.4f</string>
+    <string name="byn" translatable="false">BYN</string>
+    <string name="date_format" translatable="false">ddMMy</string>
+    <string name="label_format">Rate on %s: %.4f</string>
 </resources>

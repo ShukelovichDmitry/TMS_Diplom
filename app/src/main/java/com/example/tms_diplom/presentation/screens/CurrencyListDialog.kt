@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -28,7 +29,6 @@ import com.example.tms_diplom.presentation.viewmodels.ConverterViewModel
 
 const val LIST_WEIGHT = .95f
 const val SAVE_BTN_WEIGHT = .05f
-const val BASE_PADDING = 5
 
 @Composable
 fun CurrencyListDialog(
@@ -38,6 +38,8 @@ fun CurrencyListDialog(
     renewCurrencyList: () -> Unit,
     onCloseDialog: () -> Unit
 ) {
+    val editTextPadding = dimensionResource(R.dimen.edit_text_padding_5)
+
     Dialog(onDismissRequest = onCloseDialog) {
         Column(modifier = Modifier.background(Color.White)) {
             LazyColumn(modifier = Modifier.weight(LIST_WEIGHT)) {
@@ -53,9 +55,9 @@ fun CurrencyListDialog(
                             }) {
                         Text(
                             currency.curAbbreviation,
-                            modifier = Modifier.padding(BASE_PADDING.dp)
+                            modifier = Modifier.padding(editTextPadding)
                         )
-                        Text(currency.curName, modifier = Modifier.padding(BASE_PADDING.dp))
+                        Text(currency.curName, modifier = Modifier.padding(editTextPadding))
                     }
                 }
             }

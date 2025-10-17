@@ -1,7 +1,12 @@
 package com.example.tms_diplom.presentation.viewmodels
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.tms_diplom.R
+import com.example.tms_diplom.data.StringResource
 import com.example.tms_diplom.domen.models.RateDynamicModel
 import com.example.tms_diplom.domen.usecases.GetCurrencyUseCase
 import com.example.tms_diplom.domen.usecases.GetRateDynamicUseCase
@@ -25,8 +30,6 @@ class RateDynamicViewModel @Inject constructor(
         const val MILLIS_IN_DAY = 1000 * 60 * 60 * 24L
         const val MILLIS_IN_YEAR = 365 * MILLIS_IN_DAY
         const val STEPS = 7
-        const val RATE_FORMAT = "%.4f"
-        const val LABEL_FORMAT = "Курс на %s: %.4f"
     }
 
     private val coroutineExceptionHandler = CoroutineExceptionHandler { _, exception ->
@@ -60,6 +63,7 @@ class RateDynamicViewModel @Inject constructor(
 
     fun getCurrencyDescription(curId: Int) {
         viewModelScope.launch(coroutineExceptionHandler) {
+
             val currencyEntity = getCurrency.invoke(curId)
             _currencyDescription.update {
                 "${currencyEntity.curAbbreviation} ${currencyEntity.curName}"
@@ -93,29 +97,14 @@ class RateDynamicViewModel @Inject constructor(
         return true
     }
 
-    fun getXAxisLabel(index: Int): String {
-        if (index == 0) return ""
-
-        return _rateDynamicModel.value.values[index].date
-    }
-
-    fun getYAxisLabel(index: Int): String {
+    fun getYAxisLabel(index: Int): Double {
         val yAxisMax = _rateDynamicModel.value.yAxisMax
         val yAxisMin = _rateDynamicModel.value.yAxisMin
 
-        if (index == 0) return RATE_FORMAT.format(yAxisMin)
-        if (index == STEPS) return RATE_FORMAT.format(yAxisMax)
+        if (index == 0) return yAxisMin
+        if (index == STEPS) return yAxisMax
 
-        return RATE_FORMAT.format((yAxisMax - yAxisMin) * index / STEPS + yAxisMin)
-    }
-
-    fun getPopUpLabel(index: Int): String {
-        val value = _rateDynamicModel.value.values[index]
-
-        val rate = value.currentRate
-        val date = value.date
-
-        return LABEL_FORMAT.format(date, rate)
+        return (yAxisMax - yAxisMin) * index / STEPS + yAxisMin
     }
 }
 
