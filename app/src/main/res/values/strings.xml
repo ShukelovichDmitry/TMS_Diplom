@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">TMS_Diplom</string>
+    <string name="currency_code">Abbr</string>
+    <string name="currency_name">Name</string>
+    <string name="currency_scale">Count</string>
+    <string name="currency_current_official_rate">Rate</string>
+    <string name="choose_currencies">Choose currencies</string>
+    <string name="confirm">Confirm</string>
+    <string name="set_date">Set date</string>
+    <string name="invalid_period_selected">You can not select a period bigger then 1 year</string>
+    <string name="currency_rates">Currency Rates</string>
+    <string name="currency_converter">Currency Converter</string>
+</resources>

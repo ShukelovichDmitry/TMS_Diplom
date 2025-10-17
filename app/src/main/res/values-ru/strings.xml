@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TMS_Diplom</string>
+    <string name="currency_code">Код</string>
+    <string name="currency_name">Наименование</string>
+    <string name="currency_scale">Кол-во</string>
+    <string name="currency_current_official_rate">Курс</string>
+    <string name="choose_currencies">Выбрать валюты</string>
+    <string name="confirm">Подтвердить</string>
+    <string name="set_date">Установить дату</string>
+    <string name="invalid_period_selected">Вы не можете получить данные за период больше 1 года</string>
+    <string name="currency_rates">Курс валют</string>
+    <string name="currency_converter">Конвертер валют</string>
+</resources>
